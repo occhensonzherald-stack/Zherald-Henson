@@ -19,25 +19,54 @@
 
   <link rel="icon" type="image/svg+xml" href="zh-mark.svg">
   <link rel="stylesheet" href="henson.css">
+  <noscript>
+    <style>
+      .loader { display: none !important; }
+      body.loading { overflow-x: hidden; overflow-y: auto; }
+      body.loading *, body.loading *::before, body.loading *::after { animation-play-state: running !important; }
+    </style>
+  </noscript>
 </head>
 
-<body>
+<body class="loading">
 
-  <!-- Page loading screen -->
-  <div class="page-loader" id="page-loader" role="status" aria-label="Loading portfolio">
-    <div class="loader-brand">
-      <img src="zh-mark.svg" alt="" width="76" height="76">
-      <span class="loader-ring" aria-hidden="true"></span>
+  <!-- LOADING SCREEN -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-inner">
+
+      <div class="loader-mark">
+        <span class="loader-glow" aria-hidden="true"></span>
+        <span class="loader-ring" aria-hidden="true"></span>
+
+        <svg class="loader-svg" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ld-g" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#A99CFF"/><stop offset=".52" stop-color="#7B6CE6"/><stop offset="1" stop-color="#5140C4"/></linearGradient>
+            <linearGradient id="ld-shine" x1="24" y1="14" x2="96" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <filter id="ld-shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect class="ld-tile" x="7" y="7" width="114" height="114" rx="34" fill="url(#ld-g)" filter="url(#ld-shadow)"/>
+          <path class="ld-z" pathLength="1" d="M24 25h80v10L49 91h55v12H24V93l55-56H24z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <path class="ld-h" d="M68 25h12v26h22v12H80v40H68V63H46V51h22z" fill="#fff"/>
+          <path class="ld-shine" d="M25 25h78" stroke="url(#ld-shine)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="loader-name" aria-hidden="true"><span style="--i:0">Z</span><span style="--i:1">H</span><span style="--i:2">E</span><span style="--i:3">R</span><span style="--i:4">A</span><span style="--i:5">L</span><span style="--i:6">D</span><span class="sp"></span><span style="--i:8">H</span><span style="--i:9">E</span><span style="--i:10">N</span><span style="--i:11">S</span><span style="--i:12">O</span><span style="--i:13">N</span></div>
+
+      <div class="loader-progress" aria-hidden="true">
+        <div class="loader-bar"><span></span></div>
+        <div class="loader-meta"><span>Loading portfolio</span><span class="loader-pct">0%</span></div>
+      </div>
+
     </div>
-    <p class="loader-name">ZHERALD HENSON</p>
-    <span class="loader-caption">Preparing portfolio...</span>
-    <div class="loader-track"><span></span></div>
   </div>
 
   <header>
     <nav class="wrap" aria-label="Main">
       <a href="#home" class="logo" aria-label="Zherald Henson, home">
-        <img src="zh-mark.svg" alt="" width="44" height="44">
+        <span class="logo-mark">
+          <img src="zh-mark.svg" alt="" width="44" height="44">
+        </span>
       </a>
 
       <button class="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="links">
@@ -184,7 +213,10 @@
         </div>
 
         <!-- EDUCATION -->
-        <h3 class="edu-head reveal">Educational Attainment</h3>
+        <h3 class="edu-head reveal">
+          <span class="edu-head-ico" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+          Educational Attainment
+        </h3>
 
         <div class="edu-list">
 
@@ -194,14 +226,20 @@
               <img src="college.png" alt="Opol Community College logo" width="96" height="96" loading="lazy">
             </div>
 
-            <div>
+            <div class="edu-info">
               <p class="level">College</p>
               <h3 id="edu-college">Opol Community College</h3>
-              <p class="edu-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                C. Salva Street, Poblacion, Opol, 9016 Misamis Oriental, Philippines
-                <a href="https://www.google.com/maps/search/?api=1&query=Opol+Community+College+C.+Salva+Street+Poblacion+Opol+Misamis+Oriental"
-                  target="_blank" rel="noopener noreferrer">View map</a>
-              </p>
+
+              <div class="edu-loc">
+                <span class="edu-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <address>
+                  C. Salva Street, Poblacion, Opol, 9016 Misamis Oriental, Philippines
+                </address>
+                <a class="map-link" href="https://www.google.com/search?kgmid=%2Fg%2F12qg880cm" target="_blank" rel="noopener noreferrer"
+                  aria-label="View Opol Community College on the map">
+                  View map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
 
             <div class="batch">
@@ -213,20 +251,23 @@
           <article class="edu clay reveal" aria-labelledby="edu-hs">
 
             <div class="logo-tile">
-              <img src="highschool.png" alt="Manolo Fortich National High School logo" width="96" height="96"
-                loading="lazy">
+              <img src="highschool.png" alt="Manolo Fortich National High School logo" width="96" height="96" loading="lazy">
             </div>
 
-            <div>
+            <div class="edu-info">
               <p class="level">High School</p>
               <h3 id="edu-hs">Manolo Fortich National High School</h3>
 
-              <p class="edu-location">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                Barangay Tankulan (Poblacion), Manolo Fortich, Bukidnon, Philippines
-                <a href="https://www.google.com/maps/search/?api=1&query=Manolo+Fortich+National+High+School+Barangay+Tankulan+Manolo+Fortich+Bukidnon"
-                  target="_blank" rel="noopener noreferrer">View map</a>
-              </p>
+              <div class="edu-loc">
+                <span class="edu-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <address>
+                  Barangay Tankulan (Poblacion), Manolo Fortich, Bukidnon, Philippines
+                </address>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Manolo+Fortich+National+High+School%2C+Tankulan%2C+Manolo+Fortich%2C+Bukidnon" target="_blank" rel="noopener noreferrer"
+                  aria-label="View Manolo Fortich National High School on the map">
+                  View map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
 
             <div class="batch">
@@ -238,18 +279,24 @@
           <article class="edu clay reveal" aria-labelledby="edu-elem">
 
             <div class="logo-tile">
-              <img src="elementary.png" alt="Manolo Fortich Central Elementary School seal" width="96" height="96"
-                loading="lazy">
+              <img src="elementary.png" alt="Manolo Fortich Central Elementary School seal" width="96" height="96" loading="lazy">
             </div>
 
-            <div>
+            <div class="edu-info">
               <p class="level">Elementary</p>
               <h3 id="edu-elem">Manolo Fortich Central Elementary School</h3>
-              <p class="edu-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                Along Sayre Highway, Barangay Tankulan, Manolo Fortich, Bukidnon, Philippines
-                <a href="https://www.google.com/maps/search/?api=1&query=Manolo+Fortich+Central+Elementary+School+Sayre+Highway+Barangay+Tankulan+Bukidnon"
-                  target="_blank" rel="noopener noreferrer">View map</a>
-              </p>
+
+              <div class="edu-loc">
+                <span class="edu-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <address>
+                  Sayre Highway, Barangay Tankulan, Manolo Fortich, Bukidnon, Philippines
+              <small>Near the Municipal Tankulan Plaza</small>
+                </address>
+                <a class="map-link" href="https://www.google.com/search?kgmid=%2Fg%2F11b6x49crx" target="_blank" rel="noopener noreferrer"
+                  aria-label="View Manolo Fortich Central Elementary School on the map">
+                  View map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
 
             <div class="batch">
@@ -315,19 +362,21 @@
             <p>Clear flows and consistent interfaces.</p>
           </article>
 
-          <article class="skill clay">
-            <div class="ico brand responsive-icon" aria-hidden="true">
-              <span class="device-desktop">
-                <span class="desktop-screen"></span>
-                <span class="desktop-stand"></span>
-              </span>
+            <article class="skill clay">
+              <div class="ico brand responsive-icon" aria-hidden="true">
+                <span class="device-desktop">
+                  <span class="desktop-screen"></span>
+                  <span class="desktop-stand"></span>
+                </span>
 
-              <span class="device-phone"></span>
-            </div>
+                <span class="device-phone"></span>
+              </div>
 
-            <h3>Responsive Web Design</h3>
-            <p>Pages that work on phones, tablets, and desktops.</p>
-          </article>
+              <h3>Responsive Web Design</h3>
+              <p>Pages that work on phones, tablets, and desktops.</p>
+            </article>
+
+
 
         </div>
       </div>
@@ -373,6 +422,7 @@
             </div>
           </article>
 
+
           <!-- OPOL COMMUNITY COLLEGE VOTING SYSTEM -->
           <article class="project clay">
 
@@ -405,6 +455,7 @@
       </div>
     </section>
 
+
     <!-- CONTACT SECTION -->
     <section id="contact">
 
@@ -429,9 +480,11 @@
 
             <ul class="info">
 
+
               <!-- EMAIL -->
               <li>
                 <a href="mailto:occ.henson.zherald@gmail.com">
+
                   <span class="ico-tile">
                     <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                   </span>
@@ -445,7 +498,8 @@
 
               <!-- PHONE NUMBER -->
               <li>
-                <a href="tel:+639XXXXXXXXX">
+                <a href="tel:+639677040147">
+
                   <span class="ico-tile">
                     <i class="fa-solid fa-phone" aria-hidden="true"></i>
                   </span>
@@ -454,12 +508,14 @@
                     <small>Contact Number</small>
                     +63 9677040147
                   </span>
+
                 </a>
               </li>
 
               <!-- LOCATION -->
               <li>
                 <div>
+
                   <span class="ico-tile">
                     <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                   </span>
@@ -468,6 +524,7 @@
                     <small>Location</small>
                     Zone 1B, Patag Mother Of Divine Mercy Village Opol, Misamis Oriental.
                   </span>
+
                 </div>
               </li>
 
@@ -475,9 +532,11 @@
 
             <!-- SOCIAL LINKS -->
             <div class="follow">
+
               <span class="follow-label">Find me online</span>
 
               <div class="social contact-social">
+
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <i class="fa-brands fa-github"></i>
                 </a>
@@ -491,6 +550,7 @@
                   aria-label="Instagram">
                   <i class="fa-brands fa-instagram"></i>
                 </a>
+
               </div>
             </div>
 
@@ -500,6 +560,7 @@
           <form class="contact-form" id="contact-form" novalidate>
 
             <div class="form-row">
+
               <div class="field">
                 <label for="contact-name">Full name</label>
                 <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
@@ -512,6 +573,7 @@
                   required>
                 <small class="err"></small>
               </div>
+
             </div>
 
             <div class="field">

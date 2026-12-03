@@ -3,26 +3,103 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-   /* Loading screen */
-  const pageLoader = $("#page-loader");
+  /* Loading screen: animated ZH mark, progress bar, then a curtain exit. */
+  const loader = $("#loader");
 
-  const hideLoader = () => {
-    if (!pageLoader) return;
+  const finishLoading = () => {
 
-    pageLoader.classList.add("is-hidden");
-    pageLoader.setAttribute("aria-hidden", "true");
-    document.body.classList.add("page-ready");
+    document.body.classList.remove("loading");
+
+    try { sessionStorage.setItem("zh-loaded", "3"); } catch (err) { }
+
+    if (!loader) return;
+
+    loader.classList.add("done");
+
+    const remove = () => loader.remove();
+
+    loader.addEventListener("transitionend", e => {
+      if (e.target === loader && e.propertyName === "transform") remove();
+    });
+
+    setTimeout(remove, 1400);
+
   };
 
-  if (pageLoader) {
-    window.setTimeout(hideLoader, 3000);
+  if (loader) {
+
+    const bar = $(".loader-bar span", loader);
+    const pct = $(".loader-pct", loader);
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let seen = false;
+    try { seen = sessionStorage.getItem("zh-loaded") === "1"; } catch (err) { }
+
+    /* Long enough to play the logo animation; shorter on repeat visits. */
+    const MIN = reduce ? 0 : seen ? 700 : 1800;
+    const MAX = 6000;
+    const start = performance.now();
+
+    let loaded = document.readyState === "complete";
+    let progress = 0;
+
+    if (!loaded) {
+      window.addEventListener("load", () => { loaded = true; }, { once: true });
+    }
+
+    const tick = now => {
+
+      const elapsed = now - start;
+      const ready = (loaded && elapsed >= MIN) || elapsed > MAX;
+      const target = ready ? 100 : Math.min(90, (elapsed / Math.max(MIN, 1)) * 90);
+
+      progress = reduce ? target : progress + (target - progress) * .14;
+
+      if (ready && progress > 99.4) progress = 100;
+
+      bar.style.transform = "scaleX(" + (progress / 100) + ")";
+      pct.textContent = Math.round(progress) + "%";
+
+      if (progress < 100) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(finishLoading, 220);
+      }
+
+    };
+
+    requestAnimationFrame(tick);
+
+  } else {
+    document.body.classList.remove("loading");
   }
 
-  /* Current year */
+  /* Logo: a quick spin when clicked. */
+  const logoMark = $(".logo-mark");
+
+  if (logoMark) {
+
+    const logoLink = logoMark.closest("a");
+
+    if (logoLink) {
+      logoLink.addEventListener("click", () => {
+        logoMark.classList.remove("spin");
+        void logoMark.offsetWidth;
+        logoMark.classList.add("spin");
+      });
+    }
+
+    logoMark.addEventListener("animationend", e => {
+      if (e.animationName === "logoSpin") logoMark.classList.remove("spin");
+    });
+
+  }
+
   const year = $("#yr");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* Photo slots */
+  /* Photo slots: keep the placeholder until an image is available. */
   $$(".slot").forEach(slot => {
 
     const img = $("img", slot);
@@ -62,15 +139,18 @@
 
   });
 
-  /* Mobile navigation */
+  /* Accessible mobile navigation. */
   const menu = $(".menu");
   const links = $("#links");
 
   if (menu && links) {
 
     const setMenu = open => {
+
       links.classList.toggle("open", open);
+
       menu.setAttribute("aria-expanded", String(open));
+
     };
 
     menu.addEventListener("click", () => {
@@ -78,20 +158,24 @@
     });
 
     links.addEventListener("click", e => {
+
       if (e.target.closest("a")) {
         setMenu(false);
       }
+
     });
 
     document.addEventListener("keydown", e => {
+
       if (e.key === "Escape") {
         setMenu(false);
       }
+
     });
 
   }
 
-  /* Active navigation section */
+  /* Active navigation section. */
   const navLinks = $$(".links a");
 
   if ("IntersectionObserver" in window) {
@@ -123,14 +207,17 @@
       spy.observe(section);
     });
 
-    /* Reveal elements */
+    /* Reveal elements as they enter the viewport. */
     const reveal = new IntersectionObserver(entries => {
 
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
+
           entry.target.classList.add("in");
+
           reveal.unobserve(entry.target);
+
         }
 
       });
@@ -151,12 +238,13 @@
 
   }
 
-  /* Contact form */
+  /* Contact form: validate locally, then prepare a Gmail message. */
   const form = $("#contact-form");
 
   if (form) {
 
     const TO = "occ.henson.zherald@gmail.com";
+
     const note = $(".form-note", form);
 
     const rules = {
@@ -185,10 +273,13 @@
     const validate = el => {
 
       const result = rules[el.name](el.value);
+
       const valid = result === true;
+
       const box = el.closest(".field");
 
       box.classList.toggle("invalid", !valid);
+
       el.setAttribute("aria-invalid", String(!valid));
 
       $(".err", box).textContent = valid ? "" : result;
@@ -198,22 +289,29 @@
     };
 
     const say = (type, message) => {
+
       note.className = "form-note" + (type ? " " + type : "");
+
       note.textContent = message;
+
     };
 
     fields.forEach(el => {
 
       el.addEventListener("blur", () => {
+
         if (el.value) {
           validate(el);
         }
+
       });
 
       el.addEventListener("input", () => {
+
         if (el.closest(".field").classList.contains("invalid")) {
           validate(el);
         }
+
       });
 
     });
@@ -221,14 +319,19 @@
     form.addEventListener("submit", event => {
 
       event.preventDefault();
+
       say("", "");
 
       const invalid = fields.filter(el => !validate(el));
 
       if (invalid.length) {
+
         invalid[0].focus();
+
         say("error", "Please review the highlighted fields.");
+
         return;
+
       }
 
       if (form.elements._gotcha && form.elements._gotcha.value) {
