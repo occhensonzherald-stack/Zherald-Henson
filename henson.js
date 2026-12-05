@@ -23,6 +23,23 @@
     });
 
     setTimeout(remove, 1400);
+    (function () {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+
+      const goToHome = () => {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      };
+
+      window.addEventListener("load", goToHome, { once: true });
+      window.addEventListener("pageshow", goToHome, { once: true });
+
+    })();
 
   };
 
@@ -112,9 +129,16 @@
       slot.classList.add("has-img");
     };
 
+    const fail = () => {
+      img.hidden = true;
+      slot.classList.remove("has-img");
+    };
+
     img.addEventListener("load", show);
+    img.addEventListener("error", fail);
 
     if (img.complete && img.naturalWidth) show();
+    else if (img.complete) fail();
 
     picker.addEventListener("click", () => {
 
@@ -223,7 +247,8 @@
       });
 
     }, {
-      threshold: .12
+      threshold: 0,
+      rootMargin: "0px 0px -6% 0px"
     });
 
     $$(".reveal").forEach(el => {
@@ -366,4 +391,66 @@
 
   }
 
+})();
+
+/* Glass add-ons: sliding nav pill, nav icons, cursor spotlight. */
+(function () {
+  const links = document.getElementById("links");
+  if (!links) return;
+  const anchors = [...links.querySelectorAll("a")];
+
+  const icons = { "#home": "fa-house", "#about": "fa-user", "#skills": "fa-code", "#projects": "fa-folder-open", "#contact": "fa-envelope" };
+  anchors.forEach(a => {
+    const ic = icons[a.getAttribute("href")];
+    if (ic && !a.querySelector("i")) {
+      const i = document.createElement("i");
+      i.className = "fa-solid " + ic;
+      i.setAttribute("aria-hidden", "true");
+      a.prepend(i);
+    }
+  });
+
+  const pill = document.createElement("span");
+  pill.className = "nav-pill";
+  links.prepend(pill);
+
+  let last = null;
+  function move() {
+    const a = links.querySelector("a.active");
+    if (!a || !a.offsetWidth) return;
+    pill.style.width = a.offsetWidth + "px";
+    pill.style.height = a.offsetHeight + "px";
+    pill.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+    if (last && last !== a) {
+      pill.classList.remove("moving"); void pill.offsetWidth; pill.classList.add("moving");
+    }
+    last = a;
+  }
+
+  /* henson.js toggles .active on scroll; follow it. */
+  new MutationObserver(move).observe(links, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", move);
+  const menu = document.querySelector(".menu");
+  if (menu) menu.addEventListener("click", () => setTimeout(move, 320));
+  window.addEventListener("load", move);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(move);
+  move();
+  requestAnimationFrame(() => requestAnimationFrame(() => { move(); pill.classList.add("ready"); }));
+
+  /* Spotlight that follows the cursor over glass cards. */
+  document.querySelectorAll(".clay,.frame,.chip,.facts div").forEach(el => {
+    el.classList.add("spot");
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+})();
+
+
+/* Liquid glass: refraction filter works in Chromium browsers only. */
+(function () {
+  const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium|Google Chrome|Microsoft Edge/.test(b.brand)));
+  if (chromium) document.documentElement.classList.add("lg-refract");
 })();

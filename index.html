@@ -21,14 +21,34 @@
   <link rel="stylesheet" href="henson.css">
   <noscript>
     <style>
-      .loader { display: none !important; }
-      body.loading { overflow-x: hidden; overflow-y: auto; }
-      body.loading *, body.loading *::before, body.loading *::after { animation-play-state: running !important; }
+      .loader {
+        display: none !important;
+      }
+
+      body.loading {
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      body.loading *,
+      body.loading *::before,
+      body.loading *::after {
+        animation-play-state: running !important;
+      }
     </style>
   </noscript>
 </head>
 
 <body class="loading">
+
+  <!-- Liquid glass refraction filter (used by backdrop-filter in Chromium) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="2" seed="4" result="n" />
+      <feGaussianBlur in="n" stdDeviation="3" result="s" />
+      <feDisplacementMap in="SourceGraphic" in2="s" scale="38" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
 
   <!-- LOADING SCREEN -->
   <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
@@ -40,18 +60,42 @@
 
         <svg class="loader-svg" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="ld-g" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#A99CFF"/><stop offset=".52" stop-color="#7B6CE6"/><stop offset="1" stop-color="#5140C4"/></linearGradient>
-            <linearGradient id="ld-shine" x1="24" y1="14" x2="96" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <filter id="ld-shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <linearGradient id="ld-g" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A99CFF" />
+              <stop offset=".52" stop-color="#7B6CE6" />
+              <stop offset="1" stop-color="#5140C4" />
+            </linearGradient>
+            <linearGradient id="ld-shine" x1="24" y1="14" x2="96" y2="108" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff" stop-opacity=".8" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <filter id="ld-shadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+              <feOffset dy="5" />
+              <feComponentTransfer>
+                <feFuncA type="linear" slope=".2" />
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
-          <rect class="ld-tile" x="7" y="7" width="114" height="114" rx="34" fill="url(#ld-g)" filter="url(#ld-shadow)"/>
-          <path class="ld-z" pathLength="1" d="M24 25h80v10L49 91h55v12H24V93l55-56H24z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-          <path class="ld-h" d="M68 25h12v26h22v12H80v40H68V63H46V51h22z" fill="#fff"/>
-          <path class="ld-shine" d="M25 25h78" stroke="url(#ld-shine)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <rect class="ld-tile" x="7" y="7" width="114" height="114" rx="34" fill="url(#ld-g)"
+            filter="url(#ld-shadow)" />
+          <path class="ld-z" pathLength="1" d="M24 25h80v10L49 91h55v12H24V93l55-56H24z" fill="none" stroke="#fff"
+            stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+          <path class="ld-h" d="M68 25h12v26h22v12H80v40H68V63H46V51h22z" fill="#fff" />
+          <path class="ld-shine" d="M25 25h78" stroke="url(#ld-shine)" stroke-width="3" stroke-linecap="round"
+            fill="none" />
         </svg>
       </div>
 
-      <div class="loader-name" aria-hidden="true"><span style="--i:0">Z</span><span style="--i:1">H</span><span style="--i:2">E</span><span style="--i:3">R</span><span style="--i:4">A</span><span style="--i:5">L</span><span style="--i:6">D</span><span class="sp"></span><span style="--i:8">H</span><span style="--i:9">E</span><span style="--i:10">N</span><span style="--i:11">S</span><span style="--i:12">O</span><span style="--i:13">N</span></div>
+      <div class="loader-name" aria-hidden="true"><span style="--i:0">Z</span><span style="--i:1">H</span><span
+          style="--i:2">E</span><span style="--i:3">R</span><span style="--i:4">A</span><span
+          style="--i:5">L</span><span style="--i:6">D</span><span class="sp"></span><span style="--i:8">H</span><span
+          style="--i:9">E</span><span style="--i:10">N</span><span style="--i:11">S</span><span
+          style="--i:12">O</span><span style="--i:13">N</span></div>
 
       <div class="loader-progress" aria-hidden="true">
         <div class="loader-bar"><span></span></div>
@@ -165,10 +209,10 @@
         <div class="about reveal">
 
           <div class="frame">
-            <div class="slot" data-photo="about">
+            <div class="slot has-img" data-photo="about">
 
-              <img src="graduate.png" alt="Graduate portrait of Zherald Henson" width="640" height="800" loading="lazy"
-                hidden>
+              <img src="graduate.png" alt="Graduate portrait of Zherald Henson" width="640" height="800"
+                loading="eager" decoding="async">
 
               <div class="ph">
                 <b>ZH</b>
@@ -235,8 +279,8 @@
                 <address>
                   C. Salva Street, Poblacion, Opol, 9016 Misamis Oriental, Philippines
                 </address>
-                <a class="map-link" href="https://www.google.com/search?kgmid=%2Fg%2F12qg880cm" target="_blank" rel="noopener noreferrer"
-                  aria-label="View Opol Community College on the map">
+                <a class="map-link" href="https://www.google.com/search?kgmid=%2Fg%2F12qg880cm" target="_blank"
+                  rel="noopener noreferrer" aria-label="View Opol Community College on the map">
                   View map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
               </div>
@@ -251,7 +295,8 @@
           <article class="edu clay reveal" aria-labelledby="edu-hs">
 
             <div class="logo-tile">
-              <img src="highschool.png" alt="Manolo Fortich National High School logo" width="96" height="96" loading="lazy">
+              <img src="highschool.png" alt="Manolo Fortich National High School logo" width="96" height="96"
+                loading="lazy">
             </div>
 
             <div class="edu-info">
@@ -263,7 +308,9 @@
                 <address>
                   Barangay Tankulan (Poblacion), Manolo Fortich, Bukidnon, Philippines
                 </address>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Manolo+Fortich+National+High+School%2C+Tankulan%2C+Manolo+Fortich%2C+Bukidnon" target="_blank" rel="noopener noreferrer"
+                <a class="map-link"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Manolo+Fortich+National+High+School%2C+Tankulan%2C+Manolo+Fortich%2C+Bukidnon"
+                  target="_blank" rel="noopener noreferrer"
                   aria-label="View Manolo Fortich National High School on the map">
                   View map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
@@ -279,7 +326,8 @@
           <article class="edu clay reveal" aria-labelledby="edu-elem">
 
             <div class="logo-tile">
-              <img src="elementary.png" alt="Manolo Fortich Central Elementary School seal" width="96" height="96" loading="lazy">
+              <img src="elementary.png" alt="Manolo Fortich Central Elementary School seal" width="96" height="96"
+                loading="lazy">
             </div>
 
             <div class="edu-info">
@@ -290,10 +338,10 @@
                 <span class="edu-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                 <address>
                   Sayre Highway, Barangay Tankulan, Manolo Fortich, Bukidnon, Philippines
-              <small>Near the Municipal Tankulan Plaza</small>
+                  <small>Near the Municipal Tankulan Plaza</small>
                 </address>
-                <a class="map-link" href="https://www.google.com/search?kgmid=%2Fg%2F11b6x49crx" target="_blank" rel="noopener noreferrer"
-                  aria-label="View Manolo Fortich Central Elementary School on the map">
+                <a class="map-link" href="https://www.google.com/search?kgmid=%2Fg%2F11b6x49crx" target="_blank"
+                  rel="noopener noreferrer" aria-label="View Manolo Fortich Central Elementary School on the map">
                   View map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
               </div>
@@ -362,19 +410,19 @@
             <p>Clear flows and consistent interfaces.</p>
           </article>
 
-            <article class="skill clay">
-              <div class="ico brand responsive-icon" aria-hidden="true">
-                <span class="device-desktop">
-                  <span class="desktop-screen"></span>
-                  <span class="desktop-stand"></span>
-                </span>
+          <article class="skill clay">
+            <div class="ico brand responsive-icon" aria-hidden="true">
+              <span class="device-desktop">
+                <span class="desktop-screen"></span>
+                <span class="desktop-stand"></span>
+              </span>
 
-                <span class="device-phone"></span>
-              </div>
+              <span class="device-phone"></span>
+            </div>
 
-              <h3>Responsive Web Design</h3>
-              <p>Pages that work on phones, tablets, and desktops.</p>
-            </article>
+            <h3>Responsive Web Design</h3>
+            <p>Pages that work on phones, tablets, and desktops.</p>
+          </article>
 
 
 
@@ -596,7 +644,7 @@
             </div>
 
             <button class="btn btn-primary submit" type="submit">
-              Prepare message
+              Send
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
 

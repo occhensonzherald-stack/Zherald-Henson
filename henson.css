@@ -2057,3 +2057,625 @@ footer {
     display: none;
   }
 }
+
+/* Glassmorphism layer. Loads after henson.css and restyles it by
+   redefining the design tokens, then refining the components. */
+
+/* ---------- Tokens: clay -> glass ---------- */
+:root {
+  --bg: #b9b2f2;
+  --surface: rgba(255, 255, 255, .42);
+  --surface-2: rgba(255, 255, 255, .34);
+  --cream: rgba(255, 255, 255, .4);
+  --glass-line: rgba(255, 255, 255, .7);
+  --raised: 0 20px 55px rgba(70, 52, 170, .24), inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .5);
+  --raised-sm: 0 10px 26px rgba(70, 52, 170, .2), inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .5);
+  --raised-hover: 0 18px 40px rgba(70, 52, 170, .3), inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .65);
+  --inset: inset 0 2px 8px rgba(70, 52, 170, .16), inset 0 0 0 1px rgba(255, 255, 255, .55);
+  --accent-grad: linear-gradient(135deg, #9a88ff, #5f7df0);
+}
+
+body {
+  background: linear-gradient(135deg, #c8bdfa 0%, #a9b7f6 48%, #dbb9f0 100%) fixed;
+}
+
+/* glowing lights behind the glass */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none
+}
+
+body::before {
+  width: 540px;
+  height: 540px;
+  background: #7c5cff;
+  top: -140px;
+  left: -120px;
+  opacity: .55;
+  animation: gDrift 22s ease-in-out infinite alternate
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: #4fc3f7;
+  bottom: -140px;
+  right: -100px;
+  opacity: .45;
+  animation: gDrift 28s ease-in-out infinite alternate-reverse
+}
+
+@keyframes gDrift {
+  to {
+    transform: translate(60px, 40px) scale(1.12)
+  }
+}
+
+/* faint film grain */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+
+::selection {
+  background: #6d5bdc;
+  color: #fff
+}
+
+/* ---------- Glass surfaces (blur only on top-level panels to avoid nested-blur glitches) ---------- */
+nav,
+.clay,
+.frame,
+.chip,
+.facts div,
+.status,
+.btn {
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%)
+}
+
+.clay .btn,
+.clay .tags li,
+.edu .logo-tile,
+.clay .ico-tile {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none
+}
+
+.clay,
+.frame {
+  border: 1px solid var(--glass-line)
+}
+
+.clay::after,
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .5), transparent 36%)
+}
+
+.frame .slot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 6px 20px rgba(70, 52, 170, .18);
+  background: rgba(255, 255, 255, .3)
+}
+
+.alt {
+  background: rgba(255, 255, 255, .2);
+  border-top: 1px solid rgba(255, 255, 255, .5);
+  border-bottom: 1px solid rgba(255, 255, 255, .35)
+}
+
+.tags li {
+  background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+  color: #4b3bbd
+}
+
+.edu .batch {
+  background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), 0 6px 16px rgba(70, 52, 170, .15)
+}
+
+.edu .logo-tile,
+.skill .ico {
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 22px rgba(70, 52, 170, .2)
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: 1px solid rgba(255, 255, 255, .75);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, .7)
+}
+
+.btn-primary,
+.btn-primary:hover {
+  border-color: transparent;
+  color: #fff;
+  background: var(--accent-grad);
+  box-shadow: 0 14px 32px rgba(93, 89, 230, .48), inset 0 1px 0 rgba(255, 255, 255, .55)
+}
+
+.btn-primary:hover {
+  box-shadow: 0 18px 38px rgba(93, 89, 230, .58), inset 0 1px 0 rgba(255, 255, 255, .6)
+}
+
+.btn-primary:active {
+  box-shadow: inset 0 3px 10px rgba(30, 20, 120, .4)
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  left: -90px;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s
+}
+
+.btn-primary:hover::after {
+  left: 115%
+}
+
+/* ---------- Form ---------- */
+.field input,
+.field textarea {
+  background: rgba(255, 255, 255, .5);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: inset 0 2px 6px rgba(70, 52, 170, .1)
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: rgba(255, 255, 255, .78);
+  border-color: #7b6ce6;
+  box-shadow: 0 0 0 4px rgba(123, 108, 230, .22)
+}
+
+.ico-tile {
+  background: rgba(255, 255, 255, .7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 6px 16px rgba(70, 52, 170, .15)
+}
+
+.social a {
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: var(--raised-sm)
+}
+
+/* ---------- Cursor spotlight (set by glass.js) ---------- */
+.spot {
+  background-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0), transparent 60%)
+}
+
+.spot:hover {
+  background-image: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 62%)
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: rgba(255, 255, 255, .3);
+  border-top: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px)
+}
+
+/* ---------- Navigation: sliding pill, icons, edge light ---------- */
+nav {
+  border: 1px solid rgba(255, 255, 255, .8);
+  isolation: isolate
+}
+
+.links {
+  position: relative
+}
+
+.links a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  transition: color .25s, background .25s, transform .25s
+}
+
+.links a i {
+  font-size: .8rem;
+  transition: transform .3s
+}
+
+.links a:not(.active):hover {
+  background: rgba(255, 255, 255, .75);
+  color: #4b3bbd;
+  transform: translateY(-1px)
+}
+
+.links a:not(.active):hover i {
+  transform: scale(1.25) rotate(-8deg)
+}
+
+.links a.active {
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  animation: gNavPop .5s .1s both cubic-bezier(.2, .8, .2, 1)
+}
+
+.links a.active i {
+  animation: gIconPop .6s .15s both
+}
+
+@keyframes gNavPop {
+  40% {
+    transform: translateY(-2px) scale(1.06)
+  }
+}
+
+@keyframes gIconPop {
+  50% {
+    transform: scale(1.5) rotate(-12deg)
+  }
+}
+
+.nav-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: 99px;
+  pointer-events: none;
+  background: linear-gradient(135deg, #9a88ff, #5a6fe6);
+  box-shadow: 0 10px 24px rgba(93, 89, 230, .55), inset 0 1px 0 rgba(255, 255, 255, .5)
+}
+
+.nav-pill.ready {
+  transition: transform .55s cubic-bezier(.65, 0, .25, 1), width .55s cubic-bezier(.65, 0, .25, 1), height .55s cubic-bezier(.65, 0, .25, 1)
+}
+
+.nav-pill.moving {
+  animation: gStretch .55s ease
+}
+
+@keyframes gStretch {
+  40% {
+    filter: brightness(1.15);
+    scale: 1.08 .92
+  }
+}
+
+nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, #fff 48%, #8f9cff 52%, transparent 65%) 0 0/300% 100%;
+  -webkit-mask-attachment: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gShine 5s linear infinite
+}
+
+@keyframes gShine {
+  to {
+    background-position: -300% 0
+  }
+}
+
+.menu {
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid rgba(255, 255, 255, .8)
+}
+
+@media(max-width:900px) {
+  .links {
+    background: rgba(246, 243, 255, .92);
+    border: 1px solid rgba(255, 255, 255, .9)
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  body::before,
+  body::after,
+  nav::after,
+  .links a.active,
+  .links a.active i {
+    animation: none
+  }
+
+  .nav-pill.ready {
+    transition: none
+  }
+
+  .nav-pill.moving {
+    animation: none
+  }
+}
+
+/* readability on the glass */
+:root {
+  --muted: #42467a
+}
+
+.chip {
+  background: rgba(255, 255, 255, .82)
+}
+
+.chip span {
+  color: #42467a
+}
+
+/* =====================================================================
+   ABOUT SECTION - responsive fix + refined glass design
+   ===================================================================== */
+.about {
+  position: relative;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  isolation: isolate;
+}
+
+.about>* {
+  min-width: 0;
+}
+
+/* soft lavender / light-blue glow behind the portrait */
+.about::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  top: 50%;
+  width: min(44%, 380px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 92, 255, .38), rgba(79, 195, 247, .20) 55%, transparent 72%);
+  filter: blur(28px);
+  z-index: -1;
+  pointer-events: none;
+  animation: aboutGlow 9s ease-in-out infinite alternate;
+}
+
+/* small decorative orb on the text side */
+.about::after {
+  content: "";
+  position: absolute;
+  right: 1%;
+  top: -3%;
+  width: clamp(70px, 11vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(124, 92, 255, .22) 60%, rgba(79, 195, 247, .25));
+  border: 1px solid rgba(255, 255, 255, .6);
+  filter: blur(1px);
+  z-index: -1;
+  pointer-events: none;
+  animation: aboutFloat 11s ease-in-out infinite alternate;
+}
+
+/* portrait frame: always visible, resizes with its container */
+.about .frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  justify-self: start;
+  padding: 12px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .26));
+  border: 1px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 18px 45px rgba(70, 52, 170, .22), 0 2px 0 rgba(255, 255, 255, .6) inset;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+
+/* fine dashed ring that sits just outside the glass frame */
+.about .frame::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: calc(var(--r-lg) + 9px);
+  border: 1px dashed rgba(123, 108, 230, .38);
+  pointer-events: none;
+  transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+
+.about .frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(70, 52, 170, .28), 0 2px 0 rgba(255, 255, 255, .6) inset;
+}
+
+.about .frame:hover::before {
+  transform: scale(1.015);
+  border-color: rgba(123, 108, 230, .6);
+}
+
+.about .frame .slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) - 12px);
+  background: rgba(255, 255, 255, .3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 6px 20px rgba(70, 52, 170, .18);
+}
+
+.about .frame .slot img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 1;
+  visibility: visible;
+}
+
+.about .frame .slot img[hidden] {
+  display: none;
+}
+
+/* copy side */
+.about-copy .sec-head h2 {
+  background: linear-gradient(120deg, #1F2347 30%, #5B49CC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-copy p:first-of-type {
+  line-height: 1.7;
+}
+
+.about-copy .facts div {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .28));
+  border: 1px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 10px 26px rgba(70, 52, 170, .14);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+
+.about-copy .facts div:hover {
+  transform: translateY(-4px);
+  border-color: rgba(123, 108, 230, .55);
+  box-shadow: 0 16px 34px rgba(70, 52, 170, .22);
+}
+
+/* gentle entrance once the section scrolls into view */
+.about.in .frame {
+  animation: aboutRise .9s var(--ease) backwards;
+}
+
+.about.in .about-copy {
+  animation: aboutRise .9s .12s var(--ease) backwards;
+}
+
+@keyframes aboutRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes aboutGlow {
+  to {
+    transform: translateY(-50%) scale(1.12);
+    opacity: .8;
+  }
+}
+
+@keyframes aboutFloat {
+  to {
+    transform: translate(-14px, -18px);
+  }
+}
+
+/* tablet and phone: stack, picture on top, centred */
+@media (max-width:900px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+    justify-items: center;
+  }
+
+  .about .frame {
+    justify-self: center;
+    width: min(100%, 380px);
+    margin-inline: auto;
+  }
+
+  .about-copy {
+    width: 100%;
+  }
+
+  .about::before {
+    left: 50%;
+    top: 0;
+    width: min(80%, 340px);
+    transform: translateX(-50%);
+    animation-name: aboutGlowStack;
+  }
+
+  .about::after {
+    right: 2%;
+    top: 1%;
+  }
+}
+
+@keyframes aboutGlowStack {
+  to {
+    transform: translateX(-50%) scale(1.12);
+    opacity: .8;
+  }
+}
+
+@media (max-width:560px) {
+  .about {
+    gap: 2rem;
+  }
+
+  .about .frame {
+    width: min(100%, 300px);
+    padding: 10px;
+  }
+
+  .about .frame::before {
+    inset: -7px;
+  }
+
+  .about .frame .slot {
+    border-radius: calc(var(--r-lg) - 14px);
+  }
+}
+
+/* short landscape phones: keep the portrait from towering over the screen */
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px) {
+  .about .frame {
+    width: min(100%, 240px);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .about::before,
+  .about::after,
+  .about.in .frame,
+  .about.in .about-copy {
+    animation: none;
+  }
+
+  .about .frame,
+  .about-copy .facts div {
+    transition: none;
+  }
+}
